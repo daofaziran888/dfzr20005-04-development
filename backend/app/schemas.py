@@ -29,3 +29,34 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+
+
+class GrantPayload(BaseModel):
+    """代提核准：一次性出库资格登记。"""
+    shipment_id: int
+    proxy_name: str
+    scope: dict[str, int]
+    valid_from: str
+    valid_to: str
+    registrar: str | None = None
+
+
+class RevokePayload(BaseModel):
+    """主管更正收回代提资格。"""
+    grant_id: int | None = None
+    grant_no: str | None = None
+    reason: str | None = None
+    supervisor: str | None = None
+
+
+class VerifyPayload(BaseModel):
+    """交接窗口本人核验。"""
+    shipment_id: int
+    picker_name: str
+
+
+class HandoverPayload(BaseModel):
+    """成品仓储扫码交接。"""
+    shipment_id: int
+    picker_name: str
+    scanned: dict[str, int]

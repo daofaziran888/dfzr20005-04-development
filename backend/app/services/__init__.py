@@ -20,6 +20,7 @@ from app.services.cert_organic import CertOrganicService
 from app.services.shipment_honey import ShipmentHoneyService
 from app.services.customer_fb import CustomerFbService
 from app.services.equip_maint import EquipMaintService
+from app.services.pickup_proxy import PickupProxyService
 
 SERVICES: dict[str, BaseModuleService] = {
     "apiary_site": ApiarySiteService(),
@@ -40,6 +41,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "shipment_honey": ShipmentHoneyService(),
     "customer_fb": CustomerFbService(),
     "equip_maint": EquipMaintService(),
+    "pickup_grant": PickupProxyService(),
 }
 
 
